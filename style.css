@@ -1,0 +1,132 @@
+/* Variables para facilitar cambios de color rápidos */
+:root {
+    --primario: #1a1a1a;
+    --acento: #c5a059; /* Dorado elegante */
+    --fondo: #f9f9f9;
+    --blanco: #ffffff;
+    --texto-suave: #666666;
+    --transicion: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--primario);
+    line-height: 1.6;
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- HEADER --- */
+.navbar {
+    background: var(--blanco);
+    padding: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primario);
+    font-weight: 500;
+    transition: var(--transicion);
+}
+
+.nav-links a:hover {
+    color: var(--acento);
+}
+
+/* --- GRID DE PRODUCTOS --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding: 50px 0;
+}
+
+.product-card {
+    background: var(--blanco);
+    position: relative;
+    transition: var(--transicion);
+}
+
+.product-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 15px 0;
+    text-align: center;
+}
+
+.product-title {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.product-price {
+    color: var(--acento);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* --- BOTÓN AÑADIR (Efecto Hover) --- */
+.btn-add {
+    width: 100%;
+    padding: 12px;
+    background: var(--primario);
+    color: var(--blanco);
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    opacity: 0;
+    transition: var(--transicion);
+}
+
+.product-card:hover .btn-add {
+    opacity: 1;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Aquí podrías añadir un menú hamburguesa */
+    }
+}
